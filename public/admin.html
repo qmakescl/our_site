@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 · 스태프 대시보드 — 마음 자기점검</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <section id="admin-guard" class="card hidden">
+      <h1>관리자 · 스태프 전용 페이지</h1>
+      <p id="guard-message" class="error-text"></p>
+      <a href="/auth.html" class="btn">로그인 페이지로 이동</a>
+    </section>
+
+    <div id="admin-dashboard" class="hidden">
+      <section class="card">
+        <h1>관리자 · 스태프 대시보드</h1>
+        <div class="btn-row">
+          <button id="download-csv-btn" class="btn" type="button">익명 원자료 CSV(Excel 호환) 내려받기</button>
+          <button id="refresh-btn" class="btn btn-secondary" type="button">새로고침</button>
+        </div>
+      </section>
+
+      <!-- 전체 기술통계 (F4-1d) -->
+      <section class="card">
+        <h2>참여자 전체 기술통계 (M, SD, 빈도)</h2>
+        <div id="stats-container" class="table-wrap"></div>
+      </section>
+
+      <!-- 척도 등록·관리 (F1-2b) -->
+      <section class="card">
+        <h2>척도 목록 및 문항 등록</h2>
+        <form id="scale-form">
+          <div class="form-group">
+            <label for="scale-id">척도 ID (영문·하이픈)</label>
+            <input id="scale-id" class="form-control" type="text" required placeholder="예: phq-9" />
+          </div>
+          <div class="form-group">
+            <label for="scale-version">버전</label>
+            <input id="scale-version" class="form-control" type="text" required value="scale-v1" />
+          </div>
+          <div class="form-group">
+            <label for="scale-title">척도 이름</label>
+            <input id="scale-title" class="form-control" type="text" required placeholder="예: 우울 선별 척도" />
+          </div>
+          <div class="form-group">
+            <label for="scale-citation">출처 및 타당화 논문</label>
+            <input id="scale-citation" class="form-control" type="text" required placeholder="원저자(연도), 한국어판 번안자(연도)" />
+          </div>
+          <div class="form-group">
+            <label for="scale-desc">참여자 안내 설명</label>
+            <textarea id="scale-desc" class="form-control" rows="2"></textarea>
+          </div>
+          <div class="btn-row">
+            <div class="form-group" style="flex:1;">
+              <label for="scale-min">최소 점수</label>
+              <input id="scale-min" class="form-control" type="number" value="0" />
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label for="scale-max">최대 점수</label>
+              <input id="scale-max" class="form-control" type="number" value="3" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="scale-items">문항 JSON 배열</label>
+            <textarea id="scale-items" class="form-control" rows="5" required>[{"index":1,"text":"문항 1","reverse":false,"is_crisis_item":false}]</textarea>
+          </div>
+          <button class="btn" type="submit">척도 등록/저장</button>
+          <p id="scale-msg" class="muted"></p>
+        </form>
+      </section>
+
+      <!-- 회원 목록 및 권한 부여 (F2-5, F2-N2) -->
+      <section class="card">
+        <h2>가입 회원 기본 목록 (비밀번호·민감정보 제외)</h2>
+        <div id="users-container" class="table-wrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

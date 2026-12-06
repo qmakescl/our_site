@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>검사 진행 — 마음 자기점검</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <div id="mode-banner" class="notice-box hidden"></div>
+
+    <!-- 1단계: 척도 선택 및 출처·설명 보기 (F1-2a) -->
+    <section id="intro-section" class="card">
+      <h1>측정 도구 안내</h1>
+      <div class="form-group">
+        <label for="scale-select">검사할 척도 선택</label>
+        <select id="scale-select" class="form-control"></select>
+      </div>
+      <div id="scale-meta" class="notice-box"></div>
+      <button id="start-btn" class="btn" type="button">안내를 확인했고 검사 시작하기</button>
+    </section>
+
+    <!-- 2단계: 1페이지 1척도 응답 (F1-1) -->
+    <section id="questions-section" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+        <h2 id="active-scale-title" style="margin:0;"></h2>
+        <span id="progress-text" class="muted"></span>
+      </div>
+
+      <form id="assess-form">
+        <div id="questions-container"></div>
+        <p id="assess-error" class="error-text hidden"></p>
+        <div class="btn-row" style="margin-top:16px;">
+          <button id="submit-btn" class="btn" type="submit">결과 확인하기</button>
+          <button id="back-btn" class="btn btn-secondary" type="button">척도 다시 고르기</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="/js/assess.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마음 자기점검 — 시작하기</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <section class="card">
+      <h1>스스로 살펴보는 심리 자기점검</h1>
+      <p>
+        간단한 심리 척도에 응답하여 현재 상태를 합계 점수로 확인하고,
+        로그인을 통해 일일·주간(Daily-Weekly) 변화 기록을 누적 관리할 수 있습니다.
+      </p>
+
+      <div class="notice-box">
+        <strong>안내:</strong> 본 서비스는 <strong>의학적 진단 도구가 아닙니다.</strong>
+        수집된 정보는 최소한(이메일·연령대)으로만 받으며, 비로그인 방문자의 응답은 서버에 저장되지 않습니다.
+      </div>
+
+      <div class="btn-row">
+        <a href="/assess.html" class="btn">로그인 없이 체험하기 (저장 안 함)</a>
+        <a href="/auth.html" class="btn btn-secondary">로그인 · 회원가입 (기록 누적)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>이용 안내</h2>
+      <ul>
+        <li><strong>방문자:</strong> 회원가입 없이 척도 출처·설명을 확인하고 일회성 점수를 바로 볼 수 있습니다.</li>
+        <li><strong>회원(일반사용자):</strong> 개인정보 수집·이용 동의 후 일일·주간 반복 응답, 누적 그래프·보고서 저장, 선택적 결과 공유를 이용할 수 있습니다.</li>
+        <li><strong>위기 안내:</strong> 힘든 마음이 들 때는 언제든 자살예방 상담전화 <strong>109</strong> 또는 정신건강 상담전화 <strong>1577-0199</strong>로 연락하세요.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { renderHeader, renderFooter } from '/js/common.js';
+    renderHeader('home');
+    renderFooter();
+  </script>
+</body>
+</html>
